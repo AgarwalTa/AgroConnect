@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>
+  🧾 {{ t.order_receipt or "Order Receipt" }}
+</h2>
+
+<p>
+  <strong>{{ t.order_id or "Order ID" }}:</strong>
+  #{{ order.id }}
+</p>
+
+<p>
+  <strong>{{ t.status or "Status" }}:</strong>
+  {{ t[order.status|lower] or order.status }}
+</p>
+
+<p>
+  <strong>{{ t.total_paid or "Total Paid" }}:</strong>
+  ₹{{ order.total_amount }}
+</p>
+
+<hr>
+
+<h3>{{ t.items or "Items" }}</h3>
+
+<ul>
+  {% for item in items %}
+    <li>
+      {{ item.name }} —
+      {{ item.quantity }} × ₹{{ item.price }}
+      = ₹{{ item.subtotal }}
+    </li>
+  {% endfor %}
+</ul>
+
+<hr>
+
+<p>
+  {{ t.thank_you or "Thank you for shopping with" }}
+  <strong>AgroConnect 🌾</strong>
+</p>
+
+<button onclick="window.print()" class="btn-outline">
+  🖨️ {{ t.print_save or "Print / Save" }}
+</button>
+
+{% endblock %}

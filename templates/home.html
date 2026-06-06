@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero-inner">
+
+    
+    <div class="hero-left">
+      <span class="hero-icon">🌾</span>
+
+      <h1 class="hero-title">
+        AgroConnect
+      </h1>
+
+      <p class="hero-tagline">
+        {{ t.hero_tagline or
+        "Connecting farmers and buyers through trust, transparency, and technology." }}
+      </p>
+
+      <ul class="hero-points">
+        <li>
+          <strong>{{ t.for_farmers or "For Farmers" }}:</strong>
+          {{ t.hero_farmer_point or
+          "List crops, manage inventory, reach buyers directly." }}
+        </li>
+        <li>
+          <strong>{{ t.for_buyers or "For Buyers" }}:</strong>
+          {{ t.hero_buyer_point or
+          "Browse fresh produce and place reliable orders." }}
+        </li>
+        <li>
+          <strong>{{ t.for_everyone or "For Everyone" }}:</strong>
+          {{ t.hero_everyone_point or
+          "Transparent, local, dependable trade." }}
+        </li>
+      </ul>
+
+      <div class="hero-actions">
+        <a href="/login" class="btn-primary">
+          {{ t.login or "Login" }}
+        </a>
+        <a href="/register" class="btn-outline">
+          {{ t.register or "Register" }}
+        </a>
+      </div>
+
+      <p class="hero-trust">
+        {{ t.hero_trust or
+        "Built for farmers • Designed for reliability • Simple to use" }}
+      </p>
+    </div>
+
+    
+    <div class="hero-right">
+      <div class="hero-visual">🌱</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="how-it-works">
+  <h2 class="section-title">
+    {{ t.how_it_works or "How AgroConnect Works" }}
+  </h2>
+
+  <div class="steps-grid">
+    <div class="step">
+      <span class="step-number">01</span>
+      <h3>{{ t.step_register or "Register" }}</h3>
+      <p>
+        {{ t.step_register_desc or
+        "Create an account as a farmer or buyer in a few simple steps." }}
+      </p>
+    </div>
+
+    <div class="step">
+      <span class="step-number">02</span>
+      <h3>{{ t.step_connect or "Connect" }}</h3>
+      <p>
+        {{ t.step_connect_desc or
+        "Farmers list crops, buyers explore fresh produce directly." }}
+      </p>
+    </div>
+
+    <div class="step">
+      <span class="step-number">03</span>
+      <h3>{{ t.step_trade or "Trade" }}</h3>
+      <p>
+        {{ t.step_trade_desc or
+        "Transparent orders, local sourcing, and reliable transactions." }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="audience-split">
+  <div class="audience farmer">
+    <h3>{{ t.for_farmers or "For Farmers" }} 🌾</h3>
+    <ul>
+      <li>{{ t.farmer_benefit_1 or "List crops easily" }}</li>
+      <li>{{ t.farmer_benefit_2 or "Manage inventory" }}</li>
+      <li>{{ t.farmer_benefit_3 or "Reach local buyers" }}</li>
+    </ul>
+  </div>
+
+  <div class="audience buyer">
+    <h3>{{ t.for_buyers or "For Buyers" }} 🛒</h3>
+    <ul>
+      <li>{{ t.buyer_benefit_1 or "Browse fresh produce" }}</li>
+      <li>{{ t.buyer_benefit_2 or "Place reliable orders" }}</li>
+      <li>{{ t.buyer_benefit_3 or "Support local farms" }}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="market-preview">
+  <h2 class="section-title">
+    {{ t.market_preview or "Fresh From the Market" }}
+  </h2>
+
+  <div class="preview-grid">
+    <div class="preview-card">🥕 {{ t.vegetables or "Vegetables" }}</div>
+    <div class="preview-card">🍎 {{ t.fruits or "Fruits" }}</div>
+    <div class="preview-card">🌾 {{ t.grains or "Grains" }}</div>
+  </div>
+
+  <div class="preview-action">
+    <a href="/market" class="btn-primary">
+      {{ t.explore_market or "Explore Market" }}
+    </a>
+  </div>
+</section>
+
+{% endblock %}

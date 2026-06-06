@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+  🌾 {{ t.farmer_dashboard or "Farmer Dashboard" }}
+</h1>
+
+<div class="market-grid">
+
+  <div class="crop-card">
+    <h3>{{ t.total_crops or "Total Crops" }}</h3>
+    <p>{{ total_crops }}</p>
+  </div>
+
+  <div class="crop-card">
+    <h3>{{ t.total_stock or "Total Stock" }}</h3>
+    <p>{{ total_quantity }}</p>
+  </div>
+
+  <div class="crop-card">
+    <h3>{{ t.total_sold or "Total Sold" }}</h3>
+    <p>{{ total_sales_qty }}</p>
+  </div>
+
+  <div class="crop-card">
+    <h3>{{ t.total_earnings or "Total Earnings" }}</h3>
+    <p>₹{{ total_earnings }}</p>
+  </div>
+
+</div>
+
+<hr>
+
+<h2>
+  📦 {{ t.crop_inventory or "Crop Inventory" }}
+</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>{{ t.name or "Name" }}</th>
+    <th>{{ t.category or "Category" }}</th>
+    <th>{{ t.season or "Season" }}</th>
+    <th>{{ t.stock or "Stock" }}</th>
+    <th>{{ t.price or "Price" }}</th>
+  </tr>
+
+  {% for crop in crops %}
+  <tr>
+    <td>{{ crop.name }}</td>
+    <td>{{ crop.category }}</td>
+    <td>{{ crop.season }}</td>
+    <td>{{ crop.quantity }}</td>
+    <td>₹{{ crop.price }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% if low_stock %}
+<hr>
+
+<h2 style="color:red;">
+  ⚠️ {{ t.low_stock_alerts or "Low Stock Alerts" }}
+</h2>
+
+<ul>
+  {% for crop in low_stock %}
+    <li>
+      {{ crop.name }} —
+      {{ t.only_left or "only" }}
+      {{ crop.quantity }}
+      {{ t.left or "left" }}
+    </li>
+  {% endfor %}
+</ul>
+
+{% endif %}
+
+{% endblock %}

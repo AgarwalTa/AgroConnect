@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+  🧺 {{ t.cart or "Your Cart" }}
+</h1>
+
+{% if cart_items %}
+
+<div class="cart-layout">
+
+  
+  <div class="cart-items">
+
+    {% for item in cart_items %}
+      <div class="cart-item">
+
+        <div class="cart-item-main">
+          <h3>{{ item.crop.name }}</h3>
+
+          <p class="cart-meta">
+            <strong>{{ t.price or "Price" }}:</strong>
+            ₹{{ item.crop.price }}
+          </p>
+
+          <p class="cart-meta">
+            <strong>{{ t.quantity or "Quantity" }}:</strong>
+            {{ item.quantity }}
+          </p>
+        </div>
+
+        <div class="cart-item-side">
+          <p class="cart-subtotal">
+            ₹{{ item.subtotal }}
+          </p>
+
+          <form method="POST" action="/remove-from-cart/{{ item.crop.id }}">
+            <button class="btn-remove">
+              {{ t.remove or "Remove" }}
+            </button>
+          </form>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+  
+  <div class="cart-summary">
+
+    <h3>
+      {{ t.summary or "Order Summary" }}
+    </h3>
+
+    <p class="summary-row">
+      <span>{{ t.total or "Total" }}</span>
+      <strong>₹{{ total }}</strong>
+    </p>
+
+    <form method="POST" action="/clear-cart">
+      <button class="btn-clear">
+        🗑️ {{ t.clear_cart or "Empty Cart" }}
+      </button>
+    </form>
+
+    <a href="/shipping" class="btn-primary checkout-btn">
+      {{ t.proceed_shipping or "Proceed to Shipping" }}
+    </a>
+
+    <a href="/market" class="continue-link">
+      ← {{ t.continue_shopping or "Continue Shopping" }}
+    </a>
+
+  </div>
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+  <p class="empty-text">
+    {{ t.empty_cart or "Your cart is empty." }}
+  </p>
+
+  <a href="/market" class="btn-outline">
+    {{ t.browse_market or "Go to Market" }}
+  </a>
+</div>
+
+{% endif %}
+
+{% endblock %}

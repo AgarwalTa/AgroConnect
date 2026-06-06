@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+  📑 {{ t.review_order or "Review Your Order" }}
+</h1>
+
+<div class="review-layout">
+
+  
+  <div class="review-card">
+    <h3>{{ t.items or "Items" }}</h3>
+
+    {% for item in cart_items %}
+      <div class="review-item">
+        <div>
+          <strong>{{ item.crop.name }}</strong>
+          <p class="review-meta">
+            {{ t.quantity or "Quantity" }}: {{ item.quantity }}
+          </p>
+        </div>
+
+        <div class="review-price">
+          ₹{{ item.subtotal }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  
+  <div class="review-card">
+    <h3>{{ t.shipping or "Shipping Details" }}</h3>
+
+    <p class="shipping-text">
+      {{ shipping.name }}<br>
+      {{ shipping.phone }}<br>
+      {{ shipping.address }}<br>
+      {{ shipping.city }} - {{ shipping.pincode }}
+    </p>
+
+    <a href="/shipping" class="edit-link">
+      ← {{ t.edit_shipping or "Edit Shipping" }}
+    </a>
+  </div>
+
+  
+  <div class="review-summary">
+    <p class="summary-row">
+      <span>{{ t.total or "Total" }}</span>
+      <strong>₹{{ total }}</strong>
+    </p>
+
+    <form method="GET" action="/pay">
+      <button type="submit" class="btn-primary">
+        {{ t.pay_now or "Pay Now" }}
+      </button>
+    </form>
+  </div>
+
+</div>
+
+{% endblock %}

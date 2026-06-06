@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>
+  📊 {{ t.sales_earnings or "Sales & Earnings" }}
+</h2>
+
+<h3>
+  {{ t.total_earnings or "Total Earnings" }}:
+  ₹{{ total_earnings }}
+</h3>
+
+{% if sales_data %}
+<table border="1" cellpadding="8">
+  <tr>
+    <th>{{ t.crop or "Crop" }}</th>
+    <th>{{ t.quantity_sold or "Quantity Sold" }}</th>
+    <th>{{ t.price or "Price" }}</th>
+    <th>{{ t.subtotal or "Subtotal" }}</th>
+  </tr>
+
+  {% for sale in sales_data %}
+  <tr>
+    <td>{{ sale.crop_name }}</td>
+    <td>{{ sale.quantity }}</td>
+    <td>₹{{ sale.price }}</td>
+    <td>₹{{ sale.subtotal }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+  <p>
+    {{ t.no_sales or "No sales yet." }}
+  </p>
+{% endif %}
+
+{% endblock %}

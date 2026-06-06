@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+  📦 {{ t.my_orders or "My Orders" }}
+</h1>
+
+{% if order_data %}
+
+<div class="orders-list">
+
+  {% for entry in order_data %}
+    <div class="order-card">
+
+      
+      <div class="order-header">
+        <div>
+          <h3>
+            {{ t.order or "Order" }} #{{ entry.order.id }}
+          </h3>
+
+          <p class="order-meta">
+            <strong>{{ t.total or "Total" }}:</strong>
+            ₹{{ entry.order.total_amount }}
+          </p>
+        </div>
+
+        <span class="order-status status-{{ entry.order.status|lower }}">
+          {{ t[entry.order.status|lower] or entry.order.status }}
+        </span>
+      </div>
+
+      
+      <div class="order-items">
+        <h4>{{ t.items or "Items" }}</h4>
+
+        <ul>
+          {% for item in entry.order_items %}
+            <li>
+              {{ item.name }}
+              <span>
+                {{ item.quantity }}
+                × ₹{{ item.price }}
+                = ₹{{ item.subtotal }}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      
+      <div class="order-actions">
+        <a href="/receipt/{{ entry.order.id }}" class="btn-outline">
+          🧾 {{ t.view_receipt or "View Receipt" }}
+        </a>
+      </div>
+
+    </div>
+  {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+  <p class="empty-text">
+    {{ t.no_orders or "You haven’t placed any orders yet." }}
+  </p>
+
+  <a href="/market" class="btn-primary">
+    {{ t.start_shopping or "Start Shopping" }}
+  </a>
+</div>
+
+{% endif %}
+
+{% endblock %}

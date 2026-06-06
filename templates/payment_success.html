@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>
+  ✅ {{ t.payment_success or "Payment Successful" }}
+</h2>
+
+<p>
+  {{ t.payment_success_msg or
+  "Your payment was completed successfully." }}
+</p>
+
+<form method="POST" action="/place-order">
+  <button type="submit" class="btn-primary">
+    {{ t.place_order or "Place Order" }}
+  </button>
+</form>
+
+{% endblock %}

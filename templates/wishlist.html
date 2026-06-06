@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">
+  💖 {{ t.wishlist or "My Wishlist" }}
+</h1>
+
+{% if crops %}
+  <div class="market-grid">
+
+    {% for crop in crops %}
+      <div class="crop-card wishlist-card">
+
+        <h3>{{ crop.name }}</h3>
+
+        <p class="crop-meta">
+          <strong>{{ t.category or "Category" }}:</strong>
+          {{ crop.category }}
+        </p>
+
+        <p class="crop-meta">
+          <strong>{{ t.price or "Price" }}:</strong>
+          ₹{{ crop.price }}
+        </p>
+
+        <div class="wishlist-actions">
+
+          
+          <form method="POST" action="/add-to-cart/{{ crop.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn-cart">
+              🛒 {{ t.add_to_cart or "Add to Cart" }}
+            </button>
+          </form>
+
+          
+          <form method="POST" action="/remove-from-wishlist/{{ crop.id }}">
+            <button type="submit" class="btn-wishlist-remove">
+              ❌ {{ t.remove or "Remove" }}
+            </button>
+          </form>
+
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+{% else %}
+
+  <div class="empty-state">
+    <p class="empty-text">
+      {{ t.empty_wishlist or "Your wishlist is empty 💔" }}
+    </p>
+
+    <a href="/market" class="btn-outline">
+      {{ t.browse_crops or "Browse crops" }}
+    </a>
+  </div>
+
+{% endif %}
+
+{% endblock %}

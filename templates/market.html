@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">🧺 {{ t.market }}</h1>
+
+<form method="GET" class="filter-bar">
+
+  
+  <input
+    type="text"
+    name="search"
+    placeholder="{{ t.search_crop or 'Search crop...' }}"
+    value="{{ request.args.get('search', '') }}"
+  >
+
+  <select name="category">
+    <option value="">{{ t.all_categories or 'All Categories' }}</option>
+    {% for cat in ["Vegetable","Fruit","Grain","Pulse","Spice"] %}
+      <option value="{{ cat }}"
+        {{ 'selected' if request.args.get('category') == cat else '' }}>
+        {{ cat }}
+      </option>
+    {% endfor %}
+  </select>
+
+  
+  <select name="sort">
+    <option value="">{{ t.sort_by or 'Sort By' }}</option>
+
+    <option value="price_asc"
+      {{ 'selected' if request.args.get('sort') == 'price_asc' else '' }}>
+      {{ t.price }} ↑
+    </option>
+
+    <option value="price_desc"
+      {{ 'selected' if request.args.get('sort') == 'price_desc' else '' }}>
+      {{ t.price }} ↓
+    </option>
+
+    <option value="qty_desc"
+      {{ 'selected' if request.args.get('sort') == 'qty_desc' else '' }}>
+      {{ t.available }} ↓
+    </option>
+  </select>
+
+  <button type="submit">{{ t.apply or 'Apply' }}</button>
+
+  <a href="/market" class="clear-link">
+    {{ t.clear_filters or 'Clear' }}
+  </a>
+
+</form>
+
+<hr>
+
+<div class="market-grid">
+
+  {% for crop in crops %}
+    <div class="crop-card">
+
+      <h3>{{ crop.name }}</h3>
+
+      <p>
+        <strong>{{ t.price }}:</strong> ₹{{ crop.price }}
+      </p>
+
+      <p>
+        <strong>{{ t.available }}:</strong> {{ crop.quantity }}
+      </p>
+
+      <!-- Add to cart -->
+      <form method="POST" action="/add-to-cart/{{ crop.id }}">
+        <input
+          type="number"
+          name="quantity"
+          min="1"
+          max="{{ crop.quantity }}"
+          value="1"
+        >
+        <button class="btn-cart">
+          {{ t.add_to_cart }}
+        </button>
+      </form>
+
+    
+      <form method="POST" action="/add-to-wishlist/{{ crop.id }}">
+        <button type="submit" class="btn-wishlist">
+          💖 {{ t.wishlist }}
+        </button>
+      </form>
+
+    </div>
+
+  {% else %}
+    <p class="empty-text">
+      {{ t.no_crops or 'No crops found.' }}
+    </p>
+  {% endfor %}
+
+</div>
+
+{% endblock %}

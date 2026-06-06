@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="auth">
+  <div class="auth-inner">
+
+    <div class="auth-card">
+      <span class="auth-icon">🌾</span>
+
+      <h1 class="auth-title">
+        {{ t.welcome_back or "Welcome Back" }}
+      </h1>
+
+      <p class="auth-subtitle">
+        {{ t.login_subtitle or
+        "Login to manage crops, orders, and connections." }}
+      </p>
+
+      <form method="POST" class="auth-form">
+
+        <div class="form-group">
+          <label for="username">
+            {{ t.username or "Username" }}
+          </label>
+          <input id="username" type="text" name="username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">
+            {{ t.password or "Password" }}
+          </label>
+          <input id="password" type="password" name="password" required>
+        </div>
+
+        <button type="submit" class="btn-primary auth-btn">
+          {{ t.enter or "Enter" }}
+        </button>
+
+        <p class="auth-switch">
+          {{ t.new_here or "New here?" }}
+          <a href="/register">
+            {{ t.create_account or "Create an account" }}
+          </a>
+        </p>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgroConnect</title>
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <span class="logo">🌾 AgroConnect</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="/">{{ t.home or "Home" }}</a>
+
+    {% if session.get("role") == "buyer" %}
+      <a href="/market">{{ t.market }}</a>
+      <a href="/wishlist">{{ t.wishlist }}</a>
+      <a href="/cart">{{ t.cart }} ({{ cart_count }})</a>
+      <a href="/my-orders">{{ t.my_orders }}</a>
+      <a href="/buyer/dashboard">Dashboard</a>
+    {% endif %}
+
+    {% if session.get("role") == "farmer" %}
+      <a href="/dashboard">{{ t.dashboard }}</a>
+      <a href="/add-crop">{{ t.add_crop }}</a>
+      <a href="/farmer-orders">{{ t.orders }}</a>
+    {% endif %}
+
+    {% if session.get("role") %}
+      <a href="/logout">{{ t.logout }}</a>
+    {% else %}
+      <a href="/login">{{ t.login }}</a>
+      <a href="/register">{{ t.register }}</a>
+    {% endif %}
+  </nav>
+
+  <div class="nav-right">
+    🌐
+    <a href="/set-language/en"
+       class="{{ 'active-lang' if current_lang == 'en' else '' }}">
+       EN
+    </a> |
+    <a href="/set-language/hi"
+       class="{{ 'active-lang' if current_lang == 'hi' else '' }}">
+       हिंदी
+    </a> |
+    <a href="/set-language/mr"
+       class="{{ 'active-lang' if current_lang == 'mr' else '' }}">
+       मराठी
+    </a>
+  </div>
+
+</header>
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

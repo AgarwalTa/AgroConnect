@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Buyer Dashboard | AgroConnect{% endblock %}
+
+{% block content %}
+<section class="buyer-dashboard">
+
+  
+  <div class="dashboard-header">
+    <h2>👋 Welcome back!</h2>
+    <p class="muted-text">Here’s what’s happening with your purchases.</p>
+  </div>
+
+  
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>12</h3>
+      <p>Total Orders</p>
+    </div>
+    <div class="stat-card">
+      <h3>3</h3>
+      <p>Active Orders</p>
+    </div>
+    <div class="stat-card">
+      <h3>5</h3>
+      <p>Wishlist Items</p>
+    </div>
+  </div>
+
+  
+  <div class="dashboard-section">
+    <h3>🛒 My Orders</h3>
+
+    <div class="card-grid">
+      <div class="order-card">
+        <h4>Organic Tomatoes</h4>
+        <p>Quantity: 10 kg</p>
+        <span class="status pending">Pending</span>
+      </div>
+
+      <div class="order-card">
+        <h4>Basmati Rice</h4>
+        <p>Quantity: 25 kg</p>
+        <span class="status shipped">Shipped</span>
+      </div>
+
+      <div class="order-card">
+        <h4>Fresh Potatoes</h4>
+        <p>Quantity: 50 kg</p>
+        <span class="status delivered">Delivered</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="dashboard-section">
+    <h3>❤️ Wishlist</h3>
+
+    <div class="card-grid">
+      <div class="wishlist-card">
+        <h4>Alphonso Mangoes</h4>
+        <a href="/market" class="btn-sm">Buy Now</a>
+      </div>
+
+      <div class="wishlist-card">
+        <h4>Green Chillies</h4>
+        <a href="/market" class="btn-sm">Buy Now</a>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="dashboard-action">
+    <a href="/market" class="btn-primary">🌾 Go to Market</a>
+  </div>
+
+</section>
+{% endblock %}

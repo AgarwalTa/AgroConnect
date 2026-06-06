@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>
+  🚚 {{ t.shipping or "Shipping Details" }}
+</h2>
+
+<form method="POST">
+
+  <input
+    type="text"
+    name="name"
+    placeholder="{{ t.full_name or 'Full Name' }}"
+    required
+  >
+
+  <input
+    type="text"
+    name="phone"
+    placeholder="{{ t.phone or 'Phone Number' }}"
+    required
+  >
+
+  <textarea
+    name="address"
+    placeholder="{{ t.full_address or 'Full Address' }}"
+    required
+  ></textarea>
+
+  <input
+    type="text"
+    name="city"
+    placeholder="{{ t.city or 'City' }}"
+    required
+  >
+
+  <input
+    type="text"
+    name="pincode"
+    placeholder="{{ t.pincode or 'Pincode' }}"
+    required
+  >
+
+  <button type="submit" class="btn-primary">
+    {{ t.continue or "Continue" }}
+  </button>
+</form>
+
+<a href="/cart" class="continue-link">
+  ← {{ t.back_to_cart or "Back to Cart" }}
+</a>
+
+{% endblock %}

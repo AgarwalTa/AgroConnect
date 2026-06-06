@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>
+  📦 {{ t.orders_from_buyers or "Orders from Buyers" }}
+</h2>
+
+{% if orders %}
+<table border="1" cellpadding="8">
+  <tr>
+    <th>{{ t.order_id or "Order ID" }}</th>
+    <th>{{ t.total or "Total" }}</th>
+    <th>{{ t.status or "Status" }}</th>
+    <th>{{ t.update or "Update" }}</th>
+  </tr>
+
+  {% for order in orders %}
+  <tr>
+    <td>#{{ order.id }}</td>
+    <td>₹{{ order.total_amount }}</td>
+
+    
+    <td>
+      {{ t[order.status|lower] or order.status }}
+    </td>
+
+    <td>
+      <form method="POST" action="/update-order-status/{{ order.id }}">
+
+        <select name="status">
+          
+          <option value="Placed"
+            {% if order.status == "Placed" %}selected{% endif %}>
+            {{ t.placed or "Placed" }}
+          </option>
+
+          <option value="Shipped"
+            {% if order.status == "Shipped" %}selected{% endif %}>
+            {{ t.shipped or "Shipped" }}
+          </option>
+
+          <option value="Delivered"
+            {% if order.status == "Delivered" %}selected{% endif %}>
+            {{ t.delivered or "Delivered" }}
+          </option>
+        </select>
+
+        <button type="submit">
+          {{ t.update or "Update" }}
+        </button>
+
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% else %}
+<p>
+  {{ t.no_orders or "No orders yet." }}
+</p>
+{% endif %}
+
+{% endblock %}

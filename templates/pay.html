@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>
+  💳 {{ t.payment or "Payment" }}
+</h2>
+
+<p>
+  {{ t.total_amount or "Total Amount" }}:
+  <strong>₹{{ total }}</strong>
+</p>
+
+<form method="POST">
+
+  <p>
+    {{ t.select_payment_method or "Select Payment Method:" }}
+  </p>
+
+  <label>
+    <input type="radio" name="method" checked>
+    {{ t.payment_simulated or "UPI / Card / Netbanking (Simulated)" }}
+  </label>
+
+  <br><br>
+
+  <button type="submit" class="btn-primary">
+    {{ t.confirm_payment or "Confirm Payment" }}
+  </button>
+
+</form>
+
+<a href="/review-order" class="continue-link">
+  ← {{ t.back or "Back" }}
+</a>
+
+{% endblock %}
